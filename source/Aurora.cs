@@ -156,12 +156,12 @@ namespace COW.GamePlay
             float o=MzOpenAnim,g=MzGlassOpacity;
             Color c=MzMenuAccent;
             if(selected){
-                MzTint(c.r,c.g,c.b,.34f*g*o);MzFill(x-1.2f,y-1.2f,w+2.4f,h+2.4f,h*.5f);
-                MzTint(c.r*.50f+.08f,c.g*.50f+.08f,c.b*.50f+.08f,.72f*g*o);MzFill(x,y,w,h,h*.5f);
-                MzTint(c.r*.26f+.19f,c.g*.26f+.19f,c.b*.26f+.19f,.55f*g*o);MzFill(x+1.5f,y+1.5f,w-3,h-3,(h-3)*.5f);
+                MzTint(c.r,c.g,c.b,.22f*g*o);MzFill(x-1.2f,y-1.2f,w+2.4f,h+2.4f,h*.5f);
+                MzTint(c.r*.32f+.06f,c.g*.32f+.06f,c.b*.32f+.06f,.54f*g*o);MzFill(x,y,w,h,h*.5f);
+                MzTint(.055f,.035f,.09f,.90f*g*o);MzFill(x+1.5f,y+1.5f,w-3,h-3,(h-3)*.5f);
             }else{
-                MzTint(.77f,.79f,.81f,.29f*g*o);MzFill(x,y,w,h,h*.5f);
-                MzTint(MzRefLightTheme?.64f:.23f,MzRefLightTheme?.66f:.24f,MzRefLightTheme?.68f:.26f,.80f*g*o);
+                MzTint(.68f,.70f,.74f,.18f*g*o);MzFill(x,y,w,h,h*.5f);
+                MzTint(MzRefLightTheme?.72f:.10f,MzRefLightTheme?.74f:.09f,MzRefLightTheme?.77f:.12f,.82f*g*o);
                 MzFill(x+1.25f,y+1.25f,w-2.5f,h-2.5f,(h-2.5f)*.5f);
             }
 
@@ -316,8 +316,9 @@ namespace COW.GamePlay
             for(int i=0;i<5;i++){
                 float sy=y+10+i*88;bool active=MzTab==i;
                 if(active){
-                    MzTint(c.r,c.g,c.b,.88f*o);MzFill(x+12,sy,116,68,13);
-                    MzTint(1,1,1,.12f*o);MzFill(x+18,sy+3,104,1.2f,.6f);
+                    MzTint(c.r,c.g,c.b,.20f*o);MzFill(x+10,sy,120,68,13);
+                    MzTint(c.r,c.g,c.b,.72f*o);MzFill(x+10,sy,3,68,1.5f);
+                    MzTint(1,1,1,.10f*o);MzFill(x+18,sy+3,104,1.2f,.6f);
                 }else{
                     MzTint(.79f,.81f,.83f,.14f*g*o);MzFill(x+10,sy,116,52,13);
                     MzTint(.29f,.31f,.34f,.52f*g*o);MzFill(x+14,sy+2,112,48,12);
