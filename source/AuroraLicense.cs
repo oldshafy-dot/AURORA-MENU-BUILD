@@ -234,7 +234,8 @@ namespace COW.GamePlay
                 var codeNode=MzField(item,"code",null,null);
                 var planNode=MzField(item,"plan",null,null);
                 if(!MzMissing(planNode)&&planNode.IsString){
-                    MzLicenseMessage=planNode.Value.ToUpperInvariant();
+                    MzPlan=planNode.Value.ToUpperInvariant();
+                    MzLicenseMessage=MzPlan;
                 }
                 var serverTimeNode=MzField(item,"serverTime","server_time",null);
                 if(!MzMissing(serverTimeNode)&&serverTimeNode.IsString){
@@ -280,7 +281,7 @@ namespace COW.GamePlay
                 MzLastValidation=Time.realtimeSinceStartup;
                 MzLicenseValid=true;
                 MzLicenseEverActive=true;
-                MzNextRefresh=Time.realtimeSinceStartup+30;
+                MzNextRefresh=Time.realtimeSinceStartup+3;
                 try{PlayerPrefs.SetString(MzLicensePrefsKey,MzLicenseKey);}catch(Exception){}
                 MzLicenseMessage="License verified";
                 MzActivationScreen=false;
