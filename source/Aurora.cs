@@ -444,7 +444,7 @@ namespace COW.GamePlay
                 if(!MzAuthorized()){MzOpen=true;MzDragMode=0;}
                 if(!MzBeginPointer(type))return;if(Event.current.type!=type)Event.current.type=type;MzDrag();
                 if(MzAuthorized())MzMenuGestureTick();
-                if(MzUiPaint){GUI.contentColor=new Color(1,1,1,1);MzCredentialPoll();MzLicensePoll();MzFontInit();if(MzFont!=null){oldFont=GUI.skin.font;GUIStyle.SetDefaultFont(MzFont);fontChanged=true;}}
+                if(MzUiPaint){GUI.contentColor=new Color(1,1,1,1);MzCredentialPoll();if(MzAuthorized()&&MzRequest==null&&MzNextRefresh>0&&Time.realtimeSinceStartup>=MzNextRefresh){MzBeginRead();}MzLicensePoll();MzFontInit();if(MzFont!=null){oldFont=GUI.skin.font;GUIStyle.SetDefaultFont(MzFont);fontChanged=true;}}
                 if(Event.current.type==EventType.Repaint){MzWeaponFeaturesTick();MzAimlagTick();MzMemoryTick();MzMotion=(Mathf.Sin(Time.realtimeSinceStartup*2.4f)+1)*.5f;float t=Mathf.Clamp(Time.unscaledDeltaTime*14,0,1);MzOpenAnim=MzTween(MzOpenAnim,MzOpen?1:0,t);if(MzOpen||MzOpenAnim>.02f){MzTabAnim=MzTween(MzTabAnim,MzTab,t);for(int i=0;i<MzSwitch.Length;i++)MzSwitchAnim[i]=MzTween(MzSwitchAnim[i],MzSwitch[i]?1:0,t);}if(MzAuthorized()){MzRender();MzRunAim();}else MzResetAim();}
                 if(MzUiPaint){if(MzUiMatrixScale!=MzScale){MzUiMatrix=Matrix4x4.TRS(new Vector3(),Quaternion.Euler(0,0,0),new Vector3(MzScale,MzScale,1));MzUiMatrixScale=MzScale;}GUI.matrix=MzUiMatrix;}
                 if(MzActivationScreen)MzActivationPanel();
