@@ -18,7 +18,7 @@ namespace COW.GamePlay
         public static float MzRequestStarted,MzLeaseDeadline,MzNextRefresh;
         public static bool MzClaimAttempted,MzCanClaim;
         public static string MzLicenseKey;
-        public static bool MzLicenseValid,MzExitRequested,MzLicenseEverActive;
+        public static bool MzLicenseValid,MzExitRequested,MzLicenseEverActive;\n        public static string MzPlan="BASIC";
         public static DateTime MzExpiryUtc;
         public static float MzLastValidation;
 
@@ -226,7 +226,7 @@ namespace COW.GamePlay
                     if(c=="key_expired"||s=="expired"){
                         MzReject("License expired",true);return;
                     }
-                    if(c=="device_mismatch"){
+                    if(c=="device_mismatch"||c=="revoked"){
                         MzReject("License is bound to another device",true);return;
                     }
                     MzReject("License invalid or inactive",true);return;
