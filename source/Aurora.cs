@@ -34,7 +34,7 @@ namespace COW.GamePlay
                     int saved;if(Int32.TryParse(PlayerPrefs.GetString("AIMCORE.Fov","150"),out saved))MzFov=Mathf.Clamp(saved,20,MzFovMaximum());
                     if(Int32.TryParse(PlayerPrefs.GetString("AIMCORE.Range","150"),out saved))MzRange=Mathf.Clamp(saved,50,500);
                     if(Int32.TryParse(PlayerPrefs.GetString("AIMCORE.Target","0"),out saved))MzTargetPart=Mathf.Clamp(saved,0,2);
-                }catch(Exception){}MzActivationScreen=false;MzOpen=false;MzInitialized=true;MzAppearanceInit();try{MzMenuMode=0;try{if(PlayerPrefs.GetString("Aurora.MenuMode","")!="")MzMenuMode=PlayerPrefs.GetString("Aurora.MenuMode","0")=="0"?0:1;}catch(Exception){MzMenuMode=0;}}catch(Exception){MzMenuMode=1;}MzTabIconInit();try{MzLicenseInit();}catch(Exception){MzLicenseMessage="Lỗi khởi tạo khóa. Thử nhập lại";}}
+                }catch(Exception){}MzActivationScreen=false;MzOpen=false;MzInitialized=true;MzAppearanceInit();try{MzRemoteConfigInit();}catch(Exception){}try{MzMenuMode=0;try{if(PlayerPrefs.GetString("Aurora.MenuMode","")!="")MzMenuMode=PlayerPrefs.GetString("Aurora.MenuMode","0")=="0"?0:1;}catch(Exception){MzMenuMode=0;}}catch(Exception){MzMenuMode=1;}MzTabIconInit();try{MzLicenseInit();}catch(Exception){MzLicenseMessage="Lỗi khởi tạo khóa. Thử nhập lại";}}
                 if(MzDriver!=null)return;var g=GameObject.Find("__aurora_driver");if(g==null)g=new GameObject("__aurora_driver");if(g.GetComponent(typeof(SceneEditBoxSelectTool))==null)g.AddComponent(typeof(SceneEditBoxSelectTool));UnityEngine.Object.DontDestroyOnLoad(g);MzDriver=g;MzMainThread=System.Threading.Thread.CurrentThread.ManagedThreadId;MzAimFrame=-1;MzSilentFrame=-1;
             }catch(Exception){}
         }
@@ -94,7 +94,7 @@ namespace COW.GamePlay
         }
         public static void MzLayout()
         {
-            MzScale=Mathf.Clamp(Screen.height/720f*1.35f,.75f,3);float fitH=Screen.height/500f,fitW=Screen.width/800f;if(MzScale>fitH)MzScale=fitH;if(MzScale>fitW)MzScale=fitW;
+            MzRemoteConfigTick();MzScale=Mathf.Clamp(Screen.height/720f*1.35f*MzRemoteMenuSize,.75f,3);float fitH=Screen.height/500f,fitW=Screen.width/800f;if(MzScale>fitH)MzScale=fitH;if(MzScale>fitW)MzScale=fitW;
             // Capture raw input before the draw matrix; convert exactly once.
             var p=Event.current.mousePosition;MzPointer=new Vector2(p.x/MzScale,p.y/MzScale);
             float width=Screen.width/MzScale,height=Screen.height/MzScale;MzPanelX=Mathf.Clamp(MzPanelX,4,width-800);MzPanelY=Mathf.Clamp(MzPanelY,4,height-500);MzBubbleX=Mathf.Clamp(MzBubbleX,4,width-92);MzBubbleY=Mathf.Clamp(MzBubbleY,4,height-92);
@@ -336,9 +336,9 @@ namespace COW.GamePlay
             MzGlassUiTintIcon(MzGlassTabIcon(tab),x+174,y+27,32,new Color(c.r,c.g,c.b,o));
             MzTint(.97f,.97f,.98f,o);
             MzLabelStyle.fontSize=22;
-            MzText(x+214,y+14,470,"AIM CORE");
+            MzText(x+214,y+14,470,MzRemoteTitleText);
             MzTint(.72f,.68f,.80f,.90f*o);
-            MzText(x+214,y+42,450,MzUiText("Developed by Shafay"));
+            MzText(x+214,y+42,450,MzUiText(MzRemoteSubtitleText));
 
             MzTint(.12f,.13f,.15f,.72f*o);MzFill(x+700,y+25,34,34,17);
             MzGlassUiIcon(MzRefLightTheme?8:7,x+706,y+31,22,o);
