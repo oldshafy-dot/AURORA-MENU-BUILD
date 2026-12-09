@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 using SimpleJSON;
@@ -16,10 +15,6 @@ namespace COW.GamePlay
         public static string MzRemoteSupportLink="https://t.me/aimcorerobo";
         public static float MzRemoteMenuSize=1f;
         public static Color MzRemoteAccent=new Color(.7176f,.4784f,1f,1f);
-        // Dashboard-controlled presentation metadata only. These values rename,
-        // show, or hide UI rows; they do not invoke gameplay functionality.
-        private static readonly Dictionary<string,string> MzRemoteOptionNames=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
-        private static readonly Dictionary<string,bool> MzRemoteOptionVisible=new Dictionary<string,bool>(StringComparer.OrdinalIgnoreCase);
         private static UnityWebRequest MzRemoteRequest;
         private static float MzRemoteNextPoll;
 
@@ -40,7 +35,7 @@ namespace COW.GamePlay
                 MzRemoteRequest.SetRequestHeader("Cache-Control","no-store");
                 MzRemoteRequest.SetRequestHeader("Pragma","no-cache");
                 MzRemoteRequest.SendWebRequest();
-            }catch(Exception){MzRemoteRequest=null;MzRemoteNextPoll=Time.realtimeSinceStartup+3f;}
+            }catch(Exception){MzRemoteRequest=null;MzRemoteNextPoll=Time.realtimeSinceStartup+60f;}
         }
 
         public static void MzRemoteConfigTick()
@@ -53,7 +48,7 @@ namespace COW.GamePlay
                         MzRemoteApply(request.downloadHandler==null?"":request.downloadHandler.text);
                     }
                 }catch(Exception){}finally{try{request.Dispose();}catch(Exception){}}
-                MzRemoteNextPoll=Time.realtimeSinceStartup+3f;
+                MzRemoteNextPoll=Time.realtimeSinceStartup+60f;
                 return;
             }
             if(Time.realtimeSinceStartup>=MzRemoteNextPoll)MzRemoteBeginRequest();
@@ -79,29 +74,6 @@ namespace COW.GamePlay
                     var size=menu["menuSize"];if(size!=null&&!size.IsNull)MzRemoteMenuSize=Mathf.Clamp(float.Parse(size.Value,System.Globalization.CultureInfo.InvariantCulture)/100f,.75f,1.5f);
                 }
 
-                var options=root["options"];
-                if(options!=null&&!options.IsNull&&options.IsObject){
-                    foreach(var entry in options){
-                        var id=entry.Key;
-                        var node=entry.Value;
-                        if(node==null||node.IsNull)continue;
-                        if(node.IsString){
-                            if(!String.IsNullOrEmpty(node.Value))MzRemoteOptionNames[id]=node.Value;
-                            MzRemoteOptionVisible[id]=true;
-                        }else if(node.IsObject){
-                            var name=node["name"];
-                            if(name!=null&&!name.IsNull&&!String.IsNullOrEmpty(name.Value))MzRemoteOptionNames[id]=name.Value;
-                            var enabled=node["enabled"];
-                            if(enabled!=null&&!enabled.IsNull){
-                                bool visible=true;
-                                if(Boolean.TryParse(enabled.Value,out visible))MzRemoteOptionVisible[id]=visible;
-                                else if(enabled.Value=="0")MzRemoteOptionVisible[id]=false;
-                                else if(enabled.Value=="1")MzRemoteOptionVisible[id]=true;
-                            }
-                        }
-                    }
-                }
-
                 var support=root["support"];
                 if(support!=null&&!support.IsNull){
                     var name=support["name"];if(name!=null&&!name.IsNull&&!String.IsNullOrEmpty(name.Value))MzRemoteSupportName=name.Value;
@@ -121,18 +93,6 @@ namespace COW.GamePlay
                 }
                 MzRemoteConfigReady=true;
             }catch(Exception){}
-        }
-
-        public static string MzRemoteOptionName(string id,string fallback)
-        {
-            string value;
-            return id!=null&&MzRemoteOptionNames.TryGetValue(id,out value)&&!String.IsNullOrEmpty(value)?value:fallback;
-        }
-
-        public static bool MzRemoteOptionIsVisible(string id)
-        {
-            bool value;
-            return id==null||!MzRemoteOptionVisible.TryGetValue(id,out value)||value;
         }
 
         private static bool MzRemoteParseColor(string value,out Color color)
