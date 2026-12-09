@@ -18,7 +18,8 @@ namespace COW.GamePlay
         public static float MzRequestStarted,MzLeaseDeadline,MzNextRefresh;
         public static bool MzClaimAttempted,MzCanClaim;
         public static string MzLicenseKey;
-        public static bool MzLicenseValid,MzExitRequested,MzLicenseEverActive;\n        public static string MzPlan="BASIC";
+        public static bool MzLicenseValid,MzExitRequested,MzLicenseEverActive;
+        public static string MzPlan="BASIC";
         public static DateTime MzExpiryUtc;
         public static float MzLastValidation;
 
