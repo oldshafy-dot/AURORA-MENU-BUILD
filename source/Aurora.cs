@@ -373,25 +373,25 @@ namespace COW.GamePlay
             MzScrollBefore(x,listY,height,content);
             float top=listY,bottom=top+height,offset=MzScroll[0];
             float row=listY-offset;
-            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(0,x,row,MzUiText(MzRemoteOptionName("aimbot","Aimbot")));
+            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(0,x,row,MzUiText("Aimbot"));
             row=listY+70-offset;
-            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(1,x,row,MzUiText(MzRemoteOptionName("silent","Silent")));
+            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(1,x,row,MzUiText("Silent"));
             row=listY+140-offset;
-            if(MzRowVisible(row,56,top,bottom))if(MzRemoteOptionIsVisible("target_part"))MzRefTargetRow(x,row);
+            if(MzRowVisible(row,56,top,bottom))MzRefTargetRow(x,row);
             if(MzPartExpanded){for(int i=0;i<3;i++){
                 row=listY+202+i*47-offset;
                 if(MzRowVisible(row,42,top,bottom))MzRefTargetOption(x+12,row,i);
             }}
             row=listY+210+extra-offset;
-            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(2,x,row,MzUiText(MzRemoteOptionName("auto_fire","Auto Fire")));
+            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(2,x,row,MzUiText("Auto Fire"));
             row=listY+280+extra-offset;
-            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(3,x,row,MzUiText(MzRemoteOptionName("fov_circle","Show FOV Circle")));
+            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(3,x,row,MzUiText("Show FOV Circle"));
             row=listY+350+extra-offset;
-            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(4,x,row,MzUiText(MzRemoteOptionName("aim_target_line","Aim Target Line")));
+            if(MzRowVisible(row,56,top,bottom))MzRefAimRow(4,x,row,MzUiText("Aim Target Line"));
             float fov=listY+422+extra-offset;
-            if(MzRowVisible(fov,56,top,bottom))MzSlider(x,fov,MzUiText(MzRemoteOptionName("fov_size","Fov Size")),true);
+            if(MzRowVisible(fov,56,top,bottom))MzSlider(x,fov,MzUiText("Fov Size"),true);
             float range=listY+491+extra-offset;
-            if(MzRowVisible(range,56,top,bottom))MzSlider(x,range,MzUiText(MzRemoteOptionName("aim_range","Aim Range")),false);
+            if(MzRowVisible(range,56,top,bottom))MzSlider(x,range,MzUiText("Aim Range"),false);
             MzScrollAfter(x,listY,height,content);
         }
         public static void MzMiscList(float x,float y)
