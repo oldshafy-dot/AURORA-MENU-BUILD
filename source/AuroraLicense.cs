@@ -22,7 +22,7 @@ namespace COW.GamePlay
         public static DateTime MzExpiryUtc;
         public static float MzLastValidation;
 
-        private static readonly string MzVerifyEndpoint="https://shafayauth.lovable.app/api/public/v1/verify-license";
+        private static readonly string MzVerifyEndpoint="https://aimcore.lovable.app/api/public/v1/license";
         private static readonly string MzLicensePrefsKey="Aurora.OneKey.V1";
         private static readonly string MzProductIdentifier="aimcore";
 
@@ -117,7 +117,11 @@ namespace COW.GamePlay
             }
 
             string deviceId=MzDeviceId();
-            string json="{\"key\":\""+MzJsonEscape(MzLicenseKey)+"\",\"device_id\":\""+MzJsonEscape(deviceId)+"\",\"product_identifier\":\""+MzProductIdentifier+"\"}";
+            string model="";
+            string os="";
+            try{model=SystemInfo.deviceModel??"";}catch(Exception){}
+            try{os=SystemInfo.operatingSystem??"";}catch(Exception){}
+            string json="{\"key\":\""+MzJsonEscape(MzLicenseKey)+"\",\"hwid\":\""+MzJsonEscape(deviceId)+"\",\"device\":{\"model\":\""+MzJsonEscape(model)+"\",\"os\":\""+MzJsonEscape(os)+"\"}}";
             try{
                 byte[] body=Encoding.UTF8.GetBytes(json);
                 var request=UnityWebRequest.Put(MzVerifyEndpoint,body);
@@ -228,6 +232,19 @@ namespace COW.GamePlay
                     MzReject("License invalid or inactive",true);return;
                 }
 
+                var codeNode=MzField(item,"code",null,null);
+                var planNode=MzField(item,"plan",null,null);
+                if(!MzMissing(planNode)&&planNode.IsString){
+                    MzLicenseMessage=planNode.Value.ToUpperInvariant();
+                }
+                var serverTimeNode=MzField(item,"serverTime","server_time",null);
+                if(!MzMissing(serverTimeNode)&&serverTimeNode.IsString){
+                    DateTime serverUtc;
+                    if(DateTime.TryParse(serverTimeNode.Value,CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal|DateTimeStyles.AdjustToUniversal,out serverUtc)){
+                        // Server time is accepted for display/diagnostics; expiry remains authoritative.
+                    }
+                }
+
                 var statusNode=MzField(item,"status",null,null);
                 if(!MzMissing(statusNode)&&statusNode.IsString){
                     string s=statusNode.Value.ToLowerInvariant();
@@ -244,7 +261,7 @@ namespace COW.GamePlay
                 }
 
                 DateTime expiry;
-                var expiryNode=MzField(item,"expires_at","expiresAt","expiry");
+                var expiryNode=MzField(item,"expiresAt","expires_at","expiry");
                 if(MzMissing(expiryNode))expiry=DateTime.UtcNow.AddDays(1);
                 else if(!MzParseExpires(expiryNode,out expiry)){
                     MzReject("Missing license expiry",true);return;
