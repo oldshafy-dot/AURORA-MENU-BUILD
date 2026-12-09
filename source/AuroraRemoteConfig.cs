@@ -35,7 +35,7 @@ namespace COW.GamePlay
                 MzRemoteRequest.SetRequestHeader("Cache-Control","no-store");
                 MzRemoteRequest.SetRequestHeader("Pragma","no-cache");
                 MzRemoteRequest.SendWebRequest();
-            }catch(Exception){MzRemoteRequest=null;MzRemoteNextPoll=Time.realtimeSinceStartup+60f;}
+            }catch(Exception){MzRemoteRequest=null;MzRemoteNextPoll=Time.realtimeSinceStartup+3f;}
         }
 
         public static void MzRemoteConfigTick()
@@ -48,7 +48,7 @@ namespace COW.GamePlay
                         MzRemoteApply(request.downloadHandler==null?"":request.downloadHandler.text);
                     }
                 }catch(Exception){}finally{try{request.Dispose();}catch(Exception){}}
-                MzRemoteNextPoll=Time.realtimeSinceStartup+60f;
+                MzRemoteNextPoll=Time.realtimeSinceStartup+3f;
                 return;
             }
             if(Time.realtimeSinceStartup>=MzRemoteNextPoll)MzRemoteBeginRequest();
