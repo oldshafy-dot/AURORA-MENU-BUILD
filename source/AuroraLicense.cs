@@ -120,7 +120,6 @@ namespace COW.GamePlay
             string deviceId=MzDeviceId();
             string model="iOS Device";
             string os="iOS";
-            try{os=Application.platform.ToString();}catch(Exception){}
             string json="{\"key\":\""+MzJsonEscape(MzLicenseKey)+"\",\"hwid\":\""+MzJsonEscape(deviceId)+"\",\"device\":{\"model\":\""+MzJsonEscape(model)+"\",\"os\":\""+MzJsonEscape(os)+"\"}}";
             try{
                 byte[] body=Encoding.UTF8.GetBytes(json);
