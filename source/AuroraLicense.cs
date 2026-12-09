@@ -421,11 +421,18 @@ namespace COW.GamePlay
             MzFeedbackIcon(x+18,supportY+16,o);
             MzTint(.97f,.97f,1,o);MzText(x+55,supportY+13,520,MzUiText("Support"));
 
+            float signoutY=supportY+64f;
+            MzTint(.20f,.08f,.12f,.92f*o);MzFill(x,signoutY,620,48,11);
+            MzTint(.98f,.88f,.90f,o);MzCenter(x,signoutY+8,620,30,MzUiText("SIGN OUT"));
+
             if(e!=null&&e.type==EventType.MouseUp&&MzPressValid&&!MzDragged){
                 Vector2 down=new Vector2(MzPressX,MzPressY);
                 Vector2 up=MzPointer;
                 if(new Rect(x,supportY,620,54).Contains(down)&&new Rect(x,supportY,620,54).Contains(up)){
                     e.Use();MzOpenFeedback();return;
+                }
+                if(new Rect(x,signoutY,620,48).Contains(down)&&new Rect(x,signoutY,620,48).Contains(up)){
+                    e.Use();MzLogout();return;
                 }
             }
         }
