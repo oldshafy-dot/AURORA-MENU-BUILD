@@ -71,7 +71,7 @@ namespace COW.GamePlay
                 if(menu!=null&&!menu.IsNull){
                     var title=menu["title"];if(title!=null&&!title.IsNull&&!String.IsNullOrEmpty(title.Value))MzRemoteTitleText=title.Value;
                     var subtitle=menu["subtitle"];if(subtitle!=null&&!subtitle.IsNull&&!String.IsNullOrEmpty(subtitle.Value))MzRemoteSubtitleText=subtitle.Value;
-                    var size=menu["menuSize"];if(size!=null&&!size.IsNull)MzRemoteMenuSize=Mathf.Clamp(size.AsFloat/100f,.75f,1.5f);
+                    var size=menu["menuSize"];if(size!=null&&!size.IsNull)MzRemoteMenuSize=Mathf.Clamp(float.Parse(size.Value,System.Globalization.CultureInfo.InvariantCulture)/100f,.75f,1.5f);
                 }
 
                 var support=root["support"];
